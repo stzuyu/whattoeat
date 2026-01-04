@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天吃什麼？</title>
+    <style>
+        /* 這裡負責外觀設計 (CSS) */
+        body {
+            font-family: 'Microsoft JhengHei', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fdf5e6;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 400px;
+        }
+
+        h1 { color: #e67e22; }
+
+        #food-display {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            height: 60px;
+            color: #2c3e50;
+        }
+
+        button {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .options-list {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>今天吃什麼？</h1>
+        <div id="food-display">點擊下方按鈕</div>
+        <button onclick="pickFood()">幫我決定！</button>
+        
+        <div class="options-list">
+            <p>目前清單：<span id="list-preview"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // 這裡負責邏輯運作 (JavaScript)
+        
+        // 1. 定義你的美食清單（你可以在這裡自由增加或修改）
+        const foodList = [
+            "燒肉飯", "牛肉麵", "便利商店", "健康餐盒", 
+            "義大利麵", "火鍋", "壽司", "麥當勞", 
+            "手搖飲+滷味", "水餃", "咖哩飯", "泰式料理"
+        ];
+
+        // 顯示清單預覽
+        document.getElementById('list-preview').innerText = foodList.join(', ');
+
+        function pickFood() {
+            const display = document.getElementById('food-display');
+            let count = 0;
+            
+            // 製作一個跳動的動畫效果
+            const interval = setInterval(() => {
+                const tempRandom = foodList[Math.floor(Math.random() * foodList.length)];
+                display.innerText = tempRandom;
+                count++;
+                
+                // 跳動 10 次後停止在最終結果
+                if (count > 10) {
+                    clearInterval(interval);
+                    const finalChoice = foodList[Math.floor(Math.random() * foodList.length)];
+                    display.innerText = "吃「" + finalChoice + "」吧！";
+                    display.style.color = "#d35400";
+                }
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>
